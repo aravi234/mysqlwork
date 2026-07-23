@@ -23,4 +23,3 @@ create table enrollments (
 alter table students add email varchar(100);
 truncate table enrollments;
 drop table courses; 
-
