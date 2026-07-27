@@ -26,5 +26,6 @@ select emp_name as employee_name from employees;
 select e.emp_name, e.city from employees as e;
 select * from employees where salary > 70000; -- whole data will be printed where  salary is greater than 70000
 select emp_name,salary from employees where salary > 70000; /* only emp_name and salary will be printed where salary is greater than 70000
-here name and salary column will only be printed *
+here name and salary column will only be printed */ 
+
 
