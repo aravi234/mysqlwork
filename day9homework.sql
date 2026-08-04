@@ -39,4 +39,4 @@ insert into orders (order_id, customer_id, amount) values
 select * from customers c where exists (select * from orders o where c.customer_id = o.customer_id);
 select * from customers c where not exists (select * from orders o where c.customer_id = o.customer_id);
 select * from employees where salary > ANY (select salary from employees where department = 'HR');
-select * from employees where salary > ALL (select salary from employees where department = 'HR');
+select * from employees where salary > ALL (select salary from employees where department = 'HR'); --
