@@ -8,14 +8,16 @@ It helps maintain data integrity and supports disaster recovery.
 SELECT
     customer_id,
     SUM(order_amount) AS total_sales
-FROM order_summary
+FROM sales_orders
 GROUP BY customer_id;
+
 SELECT customer_id, SUM(order_amount)
-FROM order_summary;
+FROM sales_orders;
+
 SELECT
     customer_id,
     SUM(order_amount) AS total_sales
-FROM order_summary
+FROM sales_orders
 GROUP BY customer_id;
 
 
