@@ -21,3 +21,4 @@ FROM sales_orders
 GROUP BY customer_id;
 
 
+
