@@ -283,6 +283,7 @@ LEFT JOIN orders o
 ON c.customer_id = o.customer_id
 WHERE o.order_id IS NULL;
 
+
 SELECT
 o.order_id AS `Order ID`,
 o.customer_id AS `Customer ID`,
@@ -333,16 +334,12 @@ GROUP BY customer_id) AS customer_summary)
 ORDER BY total_spending DESC;
 
 SELECT
-    order_id AS `Order ID`,
-    total_amount AS `Order Amount`,
-    ROUND(
-        (total_amount / (
-            SELECT SUM(total_amount)
-            FROM orders
-            WHERE total_amount IS NOT NULL
-        )) * 100,
-        2
-    ) AS `Revenue Contribution %`
+order_id AS `Order ID`,
+total_amount AS `Order Amount`,
+ROUND((total_amount / (
+SELECT SUM(total_amount)
+FROM orders
+WHERE total_amount IS NOT NULL)) * 100, 2) AS `Revenue Contribution %`
 FROM orders
 WHERE total_amount IS NOT NULL
 ORDER BY `Revenue Contribution %` DESC;
