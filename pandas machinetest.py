@@ -316,4 +316,34 @@ df.to_excel("final_dataset.xlsx", index=False)
 df.to_json("final_dataset.json", orient="records", indent=4)
 
 
+#____________________ Task 9 — Aggregation and Transformation ______________
+
+
+summary = df.groupby("City", observed=True).agg(
+    Total_Sales=("Total_Amount", "sum"),
+    Average_Sales=("Total_Amount", "mean"),
+    Average_Price=("Price", "mean"),
+    Total_Quantity=("Quantity", "sum"),
+    Transaction_Count=("Customer_ID", "count")
+)
+print(summary)
+
+df["Sales_Category"] = df["Total_Amount"].apply(
+    lambda amount: "High" if amount >= 1000 else "Low"
+)
+
+print(df[["Total_Amount", "Sales_Category"]].head())
+
+#______  checking unique id ___
+print("All IDs unique:", df["Customer_ID"].is_unique)
+
+print("Unique customers:", df["Customer_ID"].nunique())
+
+repeated_ids = df.loc[
+    df["Customer_ID"].duplicated(keep=False),
+    "Customer_ID"
+].drop_duplicates()
+
+print("Repeated Customer_ID values:")
+print(repeated_ids)
 
