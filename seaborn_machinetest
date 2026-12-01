@@ -1,0 +1,152 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+customers = pd.read_csv("DATASET - customer.csv")
+products = pd.read_csv("DATASET - Matplotlib Machine Test - product.csv")
+orders = pd.read_csv("DATASET - Matplotlib Machine Test - orders.csv")
+
+# First 5 rows :
+print(customers.head())
+print(products.head())
+print(orders.head())
+
+# Number of rows and columns :
+print(customers.shape)
+print(products.shape)
+print(orders.shape)
+print(customers.dtypes)
+print(products.dtypes)
+print(orders.dtypes)
+
+print(customers.columns)
+print(products.columns)
+print(orders.columns)
+
+# Combined the orders with customers
+df = orders.merge(customers, on="Customer_ID")
+
+# Combined with products
+df = df.merge(products, on="Product_ID")
+
+# The combined data:
+print(df.head())
+print(df.shape)
+
+#3:Age Distribution
+sns.histplot(data=customers, x="Age", bins=10, kde=True)
+
+plt.title("Customer Age Distribution")
+plt.xlabel("Age")
+plt.ylabel("Number of Customers")
+plt.show()
+
+
+#4:Product Price Distribution
+sns.histplot(data=products, x="Price", bins=10, kde=True)
+plt.title("Product Price Distribution")
+plt.show()
+
+#5: Compare Price by Category
+sns.boxplot(data=products, x="Category", y="Price")
+plt.title("Price by Category")
+plt.show()
+
+#6:Quantity vs Price
+sns.scatterplot(data=df, x="Price", y="Quantity")
+plt.title("Price vs Quantity")
+plt.show()
+
+#7:Discount vs Rating
+sns.barplot(data=df, x="Category", y="Quantity")
+plt.title("Average Quantity by Category")
+plt.show()
+
+#8:Category-wise Quantity
+sns.barplot(data=df, x="Category", y="Quantity", estimator=sum)
+plt.title("Total Quantity Sold by Category")
+plt.show()
+
+#9: City-wise orders
+sns.countplot(data=df, x="City")
+plt.title("Orders by City")
+plt.xticks(rotation=45)
+plt.show()
+
+#10: Gender vs Purchase
+sns.barplot(data=df, x="Gender", y="Quantity", estimator=sum)
+
+plt.title("Total Quantity Purchased by Gender")
+plt.xlabel("Gender")
+plt.ylabel("Total Quantity Purchased")
+plt.show()
+
+#11: Separate charts by category
+sns.relplot(data=df, x="Price", y="Quantity", col="Category")
+plt.show()
+
+#12:Multiple Variables Together
+sns.scatterplot(data=df, x="Price", y="Quantity", hue="Category")
+plt.title("Price vs Quantity by Category")
+plt.show()
+
+#13: Find Outliers
+sns.boxplot(data=products, y="Price")
+plt.title("Price Outliers")
+plt.show()
+
+sns.boxplot(data=orders, y="Quantity")
+plt.title("Quantity Outliers")
+plt.show()
+
+#14:Compare Multiple Columns
+sns.scatterplot(data=df, x="Price", y="Quantity")
+plt.title("Relationship Between Price and Quantity")
+plt.show()
+
+#15: Improving The Chart Look
+plt.figure(figsize=(10, 6))
+
+sns.barplot(data=df, x="Category", y="Quantity")
+
+plt.title("Quantity Sold by Category", fontsize=16)
+plt.xlabel("Category")
+plt.ylabel("Quantity")
+plt.xticks(rotation=30)
+plt.grid(axis="y")
+plt.show()
+
+#16: Handling the Missing Values
+print(customers.isnull().sum())
+print(products.isnull().sum())
+print(orders.isnull().sum())
+
+#17:Combine with Previous Knowledge
+plt.figure(figsize=(12, 6))
+
+sns.countplot(data=customers, x="City")
+
+plt.title("Customer Count by City")
+plt.xticks(rotation=45)
+plt.grid(axis="y")
+plt.show()
+
+#18:Saving the charts
+sns.histplot(data=products, x="Price", bins=10)
+plt.title("Product Price Distribution")
+plt.savefig("price_chart.png")
+plt.show()
+sns.boxplot(data=products, x="Category", y="Price")
+plt.title("Category Price Report")
+plt.savefig("category_report.pdf")
+plt.show()
+
+#19 chart with too many categories:
+sns.countplot(data=df, x="Product_Name")
+plt.xticks(rotation=90)
+plt.show()
+#Cleaned chart:
+sns.barplot(data=df, x="Category", y="Quantity", estimator=sum)
+plt.title("Total Quantity by Category")
+plt.show()
